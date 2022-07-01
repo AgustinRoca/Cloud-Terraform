@@ -76,5 +76,5 @@ module "network" {
   source                                 = "../modules/network"
   project_name                           = var.project_name
   region                                 = var.region
-  name_prefix                            = var.project_name # TODO
+  name_prefix                            = var.project_name
 }
