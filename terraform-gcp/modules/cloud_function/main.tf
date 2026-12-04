@@ -77,7 +77,7 @@ resource "google_cloudfunctions_function" "function" {
   entry_point           = var.entry_point
 
   #labels                = var.labels
-  #environment_variables = var.environment_variables
+  environment_variables = var.environment_variables
 
   event_trigger {
     event_type = "google.storage.object.finalize"

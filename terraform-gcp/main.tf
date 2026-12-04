@@ -97,6 +97,13 @@ module "cloud_function" {
   memory_mb         = 128
   entry_point       = "sendWarningMail"
 
+  # Gmail account that sends the alert (use an app password) and who receives it
+  environment_variables = {
+    SENDER_EMAIL    = var.alert_sender_email
+    SENDER_PASSWORD = var.alert_sender_password
+    RECEIVER_EMAILS = var.alert_receiver_emails
+  }
+
   depends_on = [google_project_service.gcp_services]
 }
 
