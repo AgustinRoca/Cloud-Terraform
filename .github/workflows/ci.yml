@@ -19,6 +19,6 @@ jobs:
       - run: terraform validate
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.9"
+          python-version: "3.12"
       - name: Byte-compile the Cloud Function
         run: python -m compileall -q resources/warning_trigger_scripts
