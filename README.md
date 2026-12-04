@@ -22,6 +22,16 @@ Archivos Terraform (Infrastracture as Code) que permiten desplegar algunos de lo
 - [for_each](https://www.terraform.io/language/meta-arguments/for_each)
 - [lifecycle](https://www.terraform.io/language/meta-arguments/lifecycle)
 
+## Mail de alerta
+La Cloud Function manda el mail desde una cuenta de Gmail. La cuenta, su contraseña de aplicación y los destinatarios
+se pasan como variables de Terraform, por ejemplo:
+
+```bash
+export TF_VAR_alert_sender_email="cuenta@gmail.com"
+export TF_VAR_alert_sender_password="contraseña de aplicación"
+export TF_VAR_alert_receiver_emails="uno@example.com,otro@example.com"
+```
+
 ## Pasos
 
 `$> cd terraform-gcp`

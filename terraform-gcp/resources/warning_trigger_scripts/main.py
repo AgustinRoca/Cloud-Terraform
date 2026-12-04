@@ -2,6 +2,7 @@ from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
 from email.mime.image import MIMEImage
 from email.mime.application import MIMEApplication
+import os
 import smtplib
 import ssl
 
@@ -11,9 +12,10 @@ def sendWarningMail(arg1, arg2):
     smtp_server = "smtp.gmail.com"
     port = 587  # For starttls
 
-    sender_email = "cloud.innocenceproject@gmail.com" # TODO: replace with your email address
-    receiver_email = ["lucia@example.com", "lucia.itba@example.com"] # TODO: replace with your recipients
-    password = 'REMOVED'  # TODO: replace with your 16-digit-character password 
+    # Set by Terraform as environment variables of the Cloud Function
+    sender_email = os.environ["SENDER_EMAIL"]
+    receiver_email = [e.strip() for e in os.environ["RECEIVER_EMAILS"].split(",") if e.strip()]
+    password = os.environ["SENDER_PASSWORD"]  # Gmail app password
 
     # assuming these two values are from your analysis
     score = 0.86
@@ -65,6 +67,7 @@ def sendWarningMail(arg1, arg2):
     #     msg.attach(attachment)
 
     context = ssl.create_default_context()
+    server = None
     # Try to log in to server and send email
     try:
         server = smtplib.SMTP(smtp_server, port)
@@ -80,4 +83,5 @@ def sendWarningMail(arg1, arg2):
         # Print any error messages to stdout
         print(e)
     finally:
-        server.quit()
+        if server is not None:
+            server.quit()

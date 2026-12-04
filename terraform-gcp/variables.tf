@@ -32,3 +32,19 @@ variable "gcp_service_list" {
     "cloudbuild.googleapis.com"
   ]
 }
+
+variable "alert_sender_email" {
+  description = "Gmail address the warning-email function sends from"
+  type        = string
+}
+
+variable "alert_sender_password" {
+  description = "App password of the sender Gmail account"
+  type        = string
+  sensitive   = true
+}
+
+variable "alert_receiver_emails" {
+  description = "Comma-separated list of addresses that receive the warning email"
+  type        = string
+}
