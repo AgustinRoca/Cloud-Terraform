@@ -59,3 +59,8 @@ variable "project_name" {
   description = "The project ID for the network"
   type        = string
 }
+
+variable "bucket_owner_email" {
+  description = "Google account that gets roles/storage.legacyBucketOwner on the input bucket"
+  type        = string
+}

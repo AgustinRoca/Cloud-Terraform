@@ -67,11 +67,13 @@ se pasan como variables de Terraform:
 export TF_VAR_alert_sender_email="cuenta@gmail.com"
 export TF_VAR_alert_sender_password="contraseña de aplicación"
 export TF_VAR_alert_receiver_emails="uno@example.com,otro@example.com"
+export TF_VAR_bucket_owner_email="vos@gmail.com"
 ```
 
-El proyecto se elige con la variable `project_name` (por defecto `innocenceproject-355019`). Además, el bucket de la
-Cloud Function le da el rol `roles/storage.legacyBucketOwner` a un usuario fijo en
-`terraform-gcp/modules/cloud_function/main.tf`; cambialo por el tuyo antes de aplicar.
+El proyecto se elige con la variable `project_name` (por defecto `innocenceproject-355019`). `bucket_owner_email` es la cuenta de Google
+que recibe el rol `roles/storage.legacyBucketOwner` sobre el bucket de la Cloud Function.
+
+El proyecto de GCP original ya no existe, así que para desplegarlo hace falta un proyecto propio.
 
 ```bash
 cd terraform-gcp
