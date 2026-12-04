@@ -28,3 +28,13 @@ override.tf.json
 # Include tfplan files to ignore the plan output of command: terraform plan -out=tfplan
 # example: *tfplan*
 .terraform.lock.hcl
+
+# Variable files with real values (keep only *.example)
+*.tfvars
+!*.tfvars.example
+
+# Service account keys and other credentials
+*.key
+*.pem
+credentials*.json
+*-sa.json
