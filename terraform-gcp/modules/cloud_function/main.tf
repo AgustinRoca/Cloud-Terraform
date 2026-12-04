@@ -27,7 +27,7 @@ data "google_iam_policy" "owner" {
   binding {
     role = "roles/storage.legacyBucketOwner"
     members = [
-      "user:luciana@example.com",
+      "user:${var.bucket_owner_email}",
     ]
   }
 }

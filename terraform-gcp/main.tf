@@ -97,6 +97,8 @@ module "cloud_function" {
   memory_mb         = 128
   entry_point       = "sendWarningMail"
 
+  bucket_owner_email = var.bucket_owner_email
+
   # Gmail account that sends the alert (use an app password) and who receives it
   environment_variables = {
     SENDER_EMAIL    = var.alert_sender_email

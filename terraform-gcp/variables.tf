@@ -48,3 +48,8 @@ variable "alert_receiver_emails" {
   description = "Comma-separated list of addresses that receive the warning email"
   type        = string
 }
+
+variable "bucket_owner_email" {
+  description = "Google account that gets roles/storage.legacyBucketOwner on the Cloud Function input bucket"
+  type        = string
+}
