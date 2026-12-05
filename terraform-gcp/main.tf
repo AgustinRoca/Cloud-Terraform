@@ -19,12 +19,38 @@ resource "google_compute_subnetwork" "subnet" { # Aca podriamos hacer un for-eac
   depends_on = [google_project_service.gcp_services]
 }
 
+# Los health checks llegan desde estos rangos de Google. Sin esta regla la red los bloquea, las instancias nunca
+# figuran sanas y el autohealing las recrea sin parar
+resource "google_compute_firewall" "health_check" {
+  name          = "allow-health-check"
+  network       = google_compute_network.net.id
+  direction     = "INGRESS"
+  source_ranges = ["35.191.0.0/16", "130.211.0.0/22"]
+  target_tags   = ["gpu-instance"]
+
+  allow {
+    protocol = "tcp"
+    ports    = ["8080"]
+  }
+
+  depends_on = [google_project_service.gcp_services]
+}
+
 # Custom Service Account que se usa para identificar servicios de Google para IAM (manera recomendada por Google)
 resource "google_service_account" "default" {
   account_id   = "service-account-id"
   display_name = "Service Account"
 
   depends_on = [google_project_service.gcp_services]
+}
+
+# Permisos de las instancias: leer la cola de tareas, publicar los resultados y bajar imagenes del Container Registry
+resource "google_project_iam_member" "gpu_instances" {
+  for_each = toset(["roles/pubsub.subscriber", "roles/pubsub.publisher", "roles/storage.objectViewer"])
+
+  project = var.project_name
+  role    = each.key
+  member  = "serviceAccount:${google_service_account.default.email}"
 }
 
 module "health_check" {
@@ -59,6 +85,9 @@ module "gpu_instance_group" {
 
   # IAM
   service_account_email = google_service_account.default.email
+
+  # Firewall
+  network_tags = ["gpu-instance"]
 
   # Necesito un health check para linkearlo con el MIG
   # También la subnetwork

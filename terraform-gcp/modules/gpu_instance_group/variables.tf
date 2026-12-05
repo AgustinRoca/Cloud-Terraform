@@ -1,5 +1,5 @@
 variable "gpu_template_name" {
-  description = "Name of the Compute Engine template"
+  description = "Name prefix of the Compute Engine templates"
   type        = string
 }
 
@@ -51,4 +51,9 @@ variable "autohealing_id" {
 variable "service_account_email" {
   description = "Email for service accounts for IAM"
   type        = string
+}
+
+variable "network_tags" {
+  description = "Network tags of the instances, used by firewall rules"
+  type        = list(string)
 }

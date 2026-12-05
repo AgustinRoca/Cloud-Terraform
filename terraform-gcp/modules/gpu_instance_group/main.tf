@@ -2,13 +2,14 @@
 
 # Compute Engine Template
 resource "google_compute_instance_template" "gpu_instance" {
-  name         = var.gpu_template_name
+  # Un template no se puede modificar: cada cambio crea uno nuevo, con otro nombre, antes de borrar el que usa el MIG
+  name_prefix  = "${var.gpu_template_name}-"
   machine_type = var.machine_type
+  tags         = var.network_tags
 
   network_interface {
+    # Sin IP externa: las instancias salen a internet por el Cloud NAT
     subnetwork = var.network
-    access_config {
-    }
   }
 
   disk {
@@ -32,6 +33,10 @@ resource "google_compute_instance_template" "gpu_instance" {
     # Necesario para que pueda acceder a otros servicios (Containers, Buckets, SQL DBs, PubSub)
     email  = var.service_account_email
     scopes = ["cloud-platform"]
+  }
+
+  lifecycle {
+    create_before_destroy = true
   }
 }
 
